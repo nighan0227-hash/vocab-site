@@ -1,0 +1,11 @@
+{
+  "title": "雜誌U1",
+  "items": [
+    { "kind": "word", "en": "drift", "pos": "v.", "ipa": "/drɪft/", "zh": "漂流、飄移" },
+    { "kind": "word", "en": "launch", "pos": "v.", "ipa": "/lɔntʃ/", "zh": "發射（火箭）；使（船）下水" },
+    { "kind": "word", "en": "debris", "pos": "n.", "ipa": "/dəˈbri/", "zh": "殘骸、廢棄物；碎片" },
+    { "kind": "word", "en": "fragment", "pos": "n.", "ipa": "/ˈfrægmənt/", "zh": "碎片、零碎部分" },
+    { "kind": "word", "en": "risky", "pos": "adj.", "ipa": "/ˈrɪski/", "zh": "危險的、有風險的" },
+    { "kind": "word", "en": "observation", "pos": "n.", "ipa": "/ˌɑbzərˈveɪʃən/", "zh": "觀測、觀察結果；觀測行為" }
+  ]
+}

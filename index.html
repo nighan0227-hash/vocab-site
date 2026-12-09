@@ -14,7 +14,11 @@ h1{font-size:20px;margin:0 0 8px}
 select{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
 main{padding:12px 16px 40px;max-width:720px;margin:0 auto}
 h2{font-size:15px;color:var(--muted);margin:20px 0 8px;font-weight:600}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 4px}
+.bar h2{margin:0;font-size:18px;color:var(--ink)}
+button.playall{font:inherit;font-size:15px;padding:8px 12px;border:none;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;white-space:nowrap}
 .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.item.playing{border-color:var(--accent);box-shadow:0 0 0 2px #cfe0ff}
 .body{flex:1;min-width:0}
 .en{font-size:19px;font-weight:600;overflow-wrap:anywhere}
 .meta{color:var(--muted);font-size:14px}
@@ -46,7 +50,9 @@ const CONFIG = {
 const hasDict = !CONFIG.dictUrl.includes("PASTE_");
 const unitSelect = document.getElementById("unitSelect");
 const main = document.getElementById("main");
-let audio = null;
+let audio = null;        // 目前播放中的 Audio
+let currentBtn = null;   // 目前單字旁的播放按鈕
+let playAllState = null; // 全部播放的狀態
 
 // 建立元素（使用 textContent，避免資料中的符號被當成 HTML）
 function el(tag, attrs, text) {
@@ -56,16 +62,84 @@ function el(tag, attrs, text) {
   return node;
 }
 
+function audioUrl(text) {
+  return CONFIG.ttsUrl.replace("{word}", encodeURIComponent(text));
+}
+
+// 停止所有播放（單字播放與全部播放共用）
+function stopAll() {
+  if (audio) {
+    audio.onended = null;
+    audio.onerror = null;
+    audio.pause();
+    audio = null;
+  }
+  if (currentBtn) {
+    currentBtn.disabled = false;
+    currentBtn.textContent = "▶";
+    currentBtn = null;
+  }
+  if (playAllState) {
+    playAllState.stopped = true;
+    playAllState = null;
+  }
+  document.querySelectorAll(".item.playing").forEach(n => n.classList.remove("playing"));
+  document.querySelectorAll("button.playall").forEach(b => { b.textContent = "▶ 全部播放單字"; });
+}
+
 function play(text, btn) {
-  if (audio) audio.pause();
-  audio = new Audio(CONFIG.ttsUrl.replace("{word}", encodeURIComponent(text)));
+  stopAll();
+  audio = new Audio(audioUrl(text));
   audio.playbackRate = 1; // 固定一倍速
+  currentBtn = btn;
   btn.disabled = true;
   btn.textContent = "…";
-  const reset = () => { btn.disabled = false; btn.textContent = "▶"; };
+  const reset = () => {
+    if (currentBtn === btn) currentBtn = null;
+    btn.disabled = false;
+    btn.textContent = "▶";
+  };
   audio.onended = reset;
   audio.onerror = () => { reset(); btn.textContent = "!"; };
   audio.play().catch(() => { reset(); btn.textContent = "!"; });
+}
+
+// 全部播放：只播單字，每個單字之間停 1 秒，播完即停止
+function togglePlayAll(btn, rows) {
+  if (playAllState) { stopAll(); return; }
+  stopAll();
+  const state = { stopped: false };
+  playAllState = state;
+  btn.textContent = "■ 停止";
+
+  let i = 0;
+  const finish = () => {
+    if (playAllState === state) playAllState = null;
+    audio = null;
+    btn.textContent = "▶ 全部播放單字";
+  };
+  const next = () => {
+    if (state.stopped) return;
+    if (i >= rows.length) { finish(); return; }
+    const { en, row } = rows[i++];
+    row.classList.add("playing");
+    row.scrollIntoView({ block: "center", behavior: "smooth" });
+    const a = new Audio(audioUrl(en));
+    a.playbackRate = 1;
+    audio = a;
+    let advanced = false;
+    const after = () => {
+      if (advanced) return;
+      advanced = true;
+      row.classList.remove("playing");
+      if (state.stopped) return;
+      setTimeout(next, 1000);
+    };
+    a.onended = after;
+    a.onerror = after;
+    a.play().catch(after);
+  };
+  next();
 }
 
 function makeItem(it) {
@@ -94,21 +168,35 @@ function makeItem(it) {
   return row;
 }
 
-function renderSection(title, items) {
-  if (!items.length) return;
-  main.append(el("h2", {}, title));
-  items.forEach(it => main.append(makeItem(it)));
-}
-
 async function loadUnit(file) {
+  stopAll();
   main.replaceChildren(el("p", { class: "notice" }, "載入中…"));
   try {
     const res = await fetch("data/" + file);
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
-    main.replaceChildren(el("h2", {}, data.title));
-    renderSection("單字", data.items.filter(i => i.kind === "word"));
-    renderSection("片語", data.items.filter(i => i.kind === "phrase"));
+
+    const wordItems = data.items.filter(i => i.kind === "word");
+    const phraseItems = data.items.filter(i => i.kind === "phrase");
+    const wordRows = wordItems.map(it => ({ en: it.en, row: makeItem(it) }));
+
+    const bar = el("div", { class: "bar" });
+    bar.append(el("h2", {}, data.title));
+    if (wordRows.length) {
+      const pb = el("button", { class: "playall", type: "button" }, "▶ 全部播放單字");
+      pb.addEventListener("click", () => togglePlayAll(pb, wordRows));
+      bar.append(pb);
+    }
+    main.replaceChildren(bar);
+
+    if (wordRows.length) {
+      main.append(el("h2", {}, "單字"));
+      wordRows.forEach(x => main.append(x.row));
+    }
+    if (phraseItems.length) {
+      main.append(el("h2", {}, "片語"));
+      phraseItems.forEach(it => main.append(makeItem(it)));
+    }
     try { localStorage.setItem("lastUnit", file); } catch (e) {}
   } catch (e) {
     main.replaceChildren(el("p", { class: "notice" }, "無法載入此單元（" + e.message + "）"));

@@ -1,3 +1,8 @@
 [
-  { "title": "課本第七課", "type": "課本", "file": "l07.json" }
+  { "title": "課本第七課", "type": "課本", "file": "l07.json" },
+  { "title": "課本第八課", "type": "課本", "file": "l08.json" },
+  { "title": "課本第九課", "type": "課本", "file": "l09.json" },
+  { "title": "課本R3", "type": "課本", "file": "r03.json" },
+  { "title": "雜誌U1", "type": "雜誌", "file": "mu1.json" },
+  { "title": "雜誌U2", "type": "雜誌", "file": "mu2.json" }
 ]

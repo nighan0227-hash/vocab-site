@@ -27,11 +27,6 @@
 
 `kind` 為 `word` 的會顯示在「單字」，`phrase` 的顯示在「片語」。`pos`、`ipa` 沒有的話可以省略。
 
-## 設定快譯通連結
-打開 `index.html`，找到 `dictUrl`，把快譯通查詢網址填入，單字位置用 `{word}` 代替。例如：
-
-`dictUrl: "https://快譯通網址/search?q={word}"`
-
 ## 注意
 - 發音使用 Google 翻譯的音檔，屬非官方端點，可能失效。
 - 直接用瀏覽器打開 `index.html` 無法讀取單元，必須放到網路上（GitHub Pages）才能運作。

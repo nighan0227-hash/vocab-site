@@ -1,0 +1,29 @@
+{
+  "title": "課本R3",
+  "items": [
+    { "kind": "word", "en": "fashion", "pos": "n.", "ipa": "/ˈfæʃən/", "zh": "時尚" },
+    { "kind": "word", "en": "decade", "pos": "n.", "ipa": "/ˈdɛˌkeɪd/", "zh": "十年" },
+    { "kind": "word", "en": "affordable", "pos": "adj.", "ipa": "/əˈfɔrdəbəl/", "zh": "負擔得起的" },
+    { "kind": "word", "en": "dominate", "pos": "vt.", "ipa": "/ˈdɑməˌneɪt/", "zh": "支配" },
+    { "kind": "word", "en": "trend", "pos": "n.", "ipa": "/trɛnd/", "zh": "趨勢" },
+    { "kind": "word", "en": "access", "pos": "n.", "ipa": "/ˈækˌsɛs/", "zh": "途徑" },
+    { "kind": "word", "en": "stylish", "pos": "adj.", "ipa": "/ˈstaɪlɪʃ/", "zh": "時髦的" },
+    { "kind": "word", "en": "devastating", "pos": "adj.", "ipa": "/ˈdɛvəˌsteɪtɪŋ/", "zh": "令人震驚的" },
+    { "kind": "word", "en": "manufacture", "pos": "vt.", "ipa": "/ˌmænjəˈfæktʃər/", "zh": "製造" },
+    { "kind": "word", "en": "regulation", "pos": "n.", "ipa": "/ˌrɛɡjəˈleɪʃən/", "zh": "法規" },
+    { "kind": "word", "en": "exploit", "pos": "vt.", "ipa": "/ɪkˈsplɔɪt/", "zh": "剝削" },
+    { "kind": "word", "en": "minimal", "pos": "adj.", "ipa": "/ˈmɪnɪməl/", "zh": "極少的" },
+    { "kind": "word", "en": "toxic", "pos": "adj.", "ipa": "/ˈtɑksɪk/", "zh": "有毒的" },
+    { "kind": "word", "en": "dye", "pos": "vt.", "ipa": "/daɪ/", "zh": "給……染色" },
+    { "kind": "word", "en": "responsible", "pos": "adj.", "ipa": "/rɪˈspɑnsəbəl/", "zh": "負責任的" },
+    { "kind": "word", "en": "discard", "pos": "vt.", "ipa": "/dɪˈskɑrd/", "zh": "丟棄" },
+    { "kind": "word", "en": "situation", "pos": "n.", "ipa": "/ˌsɪtʃuˈeɪʃən/", "zh": "情況" },
+    { "kind": "word", "en": "sustainably", "pos": "adv.", "ipa": "/səˈsteɪnəbli/", "zh": "不破壞生態平衡地；永續地" },
+    { "kind": "word", "en": "wage", "pos": "n.", "ipa": "/weɪdʒ/", "zh": "工資" },
+    { "kind": "phrase", "en": "make one's way to", "zh": "前往" },
+    { "kind": "phrase", "en": "at the drop of a hat", "zh": "毫不猶豫地" },
+    { "kind": "phrase", "en": "have one's roots in", "zh": "根源在於……" },
+    { "kind": "phrase", "en": "so as to", "zh": "為了……" },
+    { "kind": "phrase", "en": "do one's part", "zh": "盡自己的一份責任" }
+  ]
+}

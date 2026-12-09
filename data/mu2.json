@@ -1,0 +1,31 @@
+{
+  "title": "雜誌U2",
+  "items": [
+    { "kind": "word", "en": "percent", "pos": "n.", "ipa": "/pərˈsɛnt/", "zh": "百分之……" },
+    { "kind": "word", "en": "core", "pos": "n.", "ipa": "/kɔr/", "zh": "核心、關鍵；果核" },
+    { "kind": "word", "en": "concept", "pos": "n.", "ipa": "/ˈkɑnsɛpt/", "zh": "概念；觀念、想法" },
+    { "kind": "word", "en": "yield", "pos": "n.", "ipa": "/jild/", "zh": "產出、收益、報酬" },
+    { "kind": "word", "en": "yield", "pos": "v.", "ipa": "/jild/", "zh": "產生、產出（效益、成果）" },
+    { "kind": "word", "en": "deserve", "pos": "v.", "ipa": "/dɪˈzɜrv/", "zh": "值得、應得" },
+    { "kind": "word", "en": "guarantee", "pos": "v.", "ipa": "/ˌɡɛrənˈti/", "zh": "保證、確保" },
+    { "kind": "word", "en": "recall", "pos": "v.", "ipa": "/rɪˈkɔl/", "zh": "記得、想起、回憶起" },
+    { "kind": "word", "en": "cram", "pos": "v.", "ipa": "/kræm/", "zh": "臨時死記硬背；將……塞滿；擠滿" },
+    { "kind": "word", "en": "session", "pos": "n.", "ipa": "/ˈsɛʃən/", "zh": "（從事某項活動的）時段；課程；場次" },
+    { "kind": "word", "en": "absorb", "pos": "v.", "ipa": "/əbˈsɔrb/", "zh": "吸收；理解、掌握（知識）" },
+    { "kind": "word", "en": "retain", "pos": "v.", "ipa": "/rɪˈteɪn/", "zh": "保留、記住、留住" },
+    { "kind": "word", "en": "memorize", "pos": "v.", "ipa": "/ˈmɛməˌraɪz/", "zh": "記住、熟記" },
+    { "kind": "word", "en": "overwhelming", "pos": "adj.", "ipa": "/ˌoʊvərˈwɛlmɪŋ/", "zh": "難以承受的；壓倒性的；強烈到無法抵抗的" },
+    { "kind": "word", "en": "civil unrest", "pos": "n.", "ipa": "/ˈsɪvəl ʌnˈrɛst/", "zh": "社會動盪、民眾騷亂" },
+    { "kind": "word", "en": "Indonesia haze", "pos": "n.", "ipa": "/ˌɪndəˈniʒə heɪz/", "zh": "印尼霾害" },
+    { "kind": "word", "en": "underground railway", "pos": "n.", "ipa": "/ˌʌndərˈɡraʊnd ˈreɪlweɪ/", "zh": "地下鐵路" },
+    { "kind": "word", "en": "condemn", "pos": "v.", "ipa": "/kənˈdɛm/", "zh": "譴責；責備" },
+    { "kind": "word", "en": "mass demonstration", "pos": "", "ipa": "/mæs ˌdɛmənˈstreɪʃən/", "zh": "大規模示威活動" },
+    { "kind": "word", "en": "riot", "pos": "n.", "ipa": "/ˈraɪət/", "zh": "暴動、騷亂" },
+    { "kind": "word", "en": "riot", "pos": "v.", "ipa": "/ˈraɪət/", "zh": "發生暴動、參與暴動" },
+    { "kind": "word", "en": "rally", "pos": "n.", "ipa": "/ˈræli/", "zh": "集會、群眾大會" },
+    { "kind": "word", "en": "respiratory", "pos": "adj.", "ipa": "/ˈrɛspərəˌtɔri/", "zh": "呼吸的；呼吸系統的" },
+    { "kind": "word", "en": "disruption", "pos": "n.", "ipa": "/dɪsˈrʌpʃən/", "zh": "擾亂；中斷；干擾" },
+    { "kind": "word", "en": "aboveground", "pos": "adj.", "ipa": "/əˈbʌvˌɡraʊnd/", "zh": "在地面上的；地上的" },
+    { "kind": "word", "en": "grade crossing", "pos": "n.", "ipa": "/ɡreɪd ˈkrɔsɪŋ/", "zh": "平交道" }
+  ]
+}

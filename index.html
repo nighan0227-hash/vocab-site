@@ -300,15 +300,18 @@ function normItem(it) {
 // 不足 3 個干擾項時回傳 null。
 function makeQuestion(it, dir, pool) {
   const correct = dir === "en2zh" ? it.zh : it.label;
-  const prompt = dir === "en2zh" ? it.label : it.zh;
+  const prompt = dir === "en2zh" ? it.label : (it.pos ? `${it.zh} (${it.pos})` : it.zh);
   const enLow = it.en.toLowerCase();
   const used = new Set([correct]);
+  const usedEn = new Set([enLow]); // 同一個英文字（含不同詞性）只能出現一次
   const cands = [];
   for (const o of pool) {
-    if (o.en.toLowerCase() === enLow) continue;
+    const oEn = o.en.toLowerCase();
+    if (usedEn.has(oEn)) continue;
     const text = dir === "en2zh" ? o.zh : o.label;
     if (used.has(text)) continue;
     used.add(text);
+    usedEn.add(oEn);
     cands.push(text);
   }
   if (cands.length < 3) return null;
@@ -557,6 +560,9 @@ function pick(i, j) {
   quiz.answers[i] = j;
   saveQuiz();
   renderQuiz();
+  if (quiz.cfg.mode === "instant" && quiz.answers.every(a => a !== null)) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
 
 function submitQuiz() {
@@ -565,6 +571,7 @@ function submitQuiz() {
   quiz.submitted = true;
   clearStored(); // 提交後不再保留進度
   renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderQuiz() {

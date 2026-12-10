@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>單字與片語</title>
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--ink:#222;--muted:#777;--accent:#2f6fdb;--line:#e3e3e0}
+:root{--bg:#f7f7f5;--card:#fff;--ink:#222;--muted:#777;--accent:#2f6fdb;--line:#e3e3e0;--teal:#19a89a}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
 header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;z-index:2}
@@ -29,6 +29,46 @@ button.play{width:48px;height:48px;border-radius:50%;border:none;background:var(
 button.play:disabled{opacity:.5}
 a.dict{font-size:13px;color:var(--accent);text-decoration:none}
 .notice{color:var(--muted);text-align:center;padding:40px 0}
+
+/* ===== 測驗 ===== */
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.sec h3{font-size:16px;margin:0 0 8px}
+.sub{font-size:14px;color:var(--muted);margin:10px 0 4px}
+.radios{display:flex;flex-direction:column;gap:4px}
+.radios.row{flex-direction:row;flex-wrap:wrap;gap:6px 14px}
+.radios label{display:flex;align-items:center;gap:8px;padding:6px 2px}
+.blk{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.blockhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+button.selall{font:inherit;font-size:14px;padding:6px 10px;border:none;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;white-space:nowrap}
+.chks{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:2px 8px}
+.chks label{display:flex;align-items:center;gap:6px;padding:6px 2px;font-size:15px}
+.swrow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.switch{position:relative;width:50px;height:28px;flex:0 0 auto;display:inline-block}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.slider{position:absolute;inset:0;background:#ccc;border-radius:28px;transition:.2s;cursor:pointer}
+.slider:before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:var(--accent)}
+.switch input:checked + .slider:before{transform:translateX(22px)}
+button.primary{font:inherit;font-size:17px;width:100%;padding:12px;border:none;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;margin-top:4px}
+button.primary:disabled{opacity:.5}
+.msg{color:#b03a2e;font-size:14px;margin-top:8px;min-height:1em;text-align:center}
+.hint{color:#999;font-size:13px;margin:4px 0 10px}
+.result{background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.score{font-size:22px;font-weight:700}
+.result ol{padding-left:22px;margin:6px 0 0}
+.result li{margin:2px 0;overflow-wrap:anywhere}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.qp{font-size:18px;font-weight:600;overflow-wrap:anywhere;margin-bottom:8px}
+.qp .n{color:var(--muted);font-weight:400;margin-right:6px}
+.mark{font-size:14px;font-weight:600;margin-left:8px;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:6px}
+button.opt{font:inherit;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+button.opt.sel{border-color:var(--accent);background:#eaf1ff}
+button.opt.right{border-color:#2e9e5b;background:#e5f6ec}
+button.opt.wrong{border-color:#c0392b;background:#fbe9e7}
+button.opt:disabled{cursor:default}
+button.submit{font:inherit;font-size:18px;width:100%;padding:12px;border:none;border-radius:10px;background:var(--teal);color:#fff;cursor:pointer;margin-top:8px}
+button.submit:disabled{opacity:.5}
 </style>
 </head>
 <body>
@@ -51,9 +91,13 @@ const CONFIG = {
 const hasDict = !CONFIG.dictUrl.includes("PASTE_");
 const unitSelect = document.getElementById("unitSelect");
 const main = document.getElementById("main");
+const QUIZ = "__quiz__";           // 測驗清單的值
+const QUIZ_KEY = "vocabQuizProgress";
+let UNITS = [];
 let audio = null;        // 目前播放中的 Audio
 let currentBtn = null;   // 目前單字旁的播放按鈕
 let playAllState = null; // 全部播放的狀態
+let quiz = null;         // 目前的測驗（不含已提交的結果以外的持久資料）
 
 // 建立元素（使用 textContent，避免資料中的符號被當成 HTML）
 function el(tag, attrs, text) {
@@ -175,13 +219,22 @@ function makeItem(it) {
   return row;
 }
 
+async function fetchJSON(file) {
+  const res = await fetch("data/" + file);
+  if (!res.ok) throw new Error(file + " " + res.status);
+  return res.json();
+}
+
 async function loadUnit(file) {
   stopAll();
+  quiz = null; // 離開測驗頁面後，記憶體中的結果即消失（未提交的進度仍保留在 localStorage）
+  if (file === QUIZ) {
+    try { localStorage.setItem("lastUnit", file); } catch (e) {}
+    return enterQuiz();
+  }
   main.replaceChildren(el("p", { class: "notice" }, "載入中…"));
   try {
-    const res = await fetch("data/" + file);
-    if (!res.ok) throw new Error(res.status);
-    const data = await res.json();
+    const data = await fetchJSON(file);
 
     const wordItems = data.items.filter(i => i.kind === "word");
     const phraseItems = data.items.filter(i => i.kind === "phrase");
@@ -210,10 +263,397 @@ async function loadUnit(file) {
   }
 }
 
+// ===================== 測驗 =====================
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function dedupe(list, keyFn) {
+  const seen = new Set();
+  const out = [];
+  list.forEach(it => {
+    const k = keyFn(it);
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push(it);
+  });
+  return out;
+}
+
+function normItem(it) {
+  return {
+    kind: it.kind,
+    en: String(it.en || "").trim(),
+    pos: String(it.pos || "").trim(),
+    zh: String(it.zh || "").trim()
+  };
+}
+
+// 出一題。dir: "en2zh"（英譯中）或 "zh2en"（中譯英）。干擾項只從同類型的題庫中抽，
+// 且不得與正解字串相同、不得是同一個英文字（避免同字不同詞性互為干擾）。
+// 不足 3 個干擾項時回傳 null。
+function makeQuestion(it, dir, pool) {
+  const correct = dir === "en2zh" ? it.zh : it.label;
+  const prompt = dir === "en2zh" ? it.label : it.zh;
+  const enLow = it.en.toLowerCase();
+  const used = new Set([correct]);
+  const cands = [];
+  for (const o of pool) {
+    if (o.en.toLowerCase() === enLow) continue;
+    const text = dir === "en2zh" ? o.zh : o.label;
+    if (used.has(text)) continue;
+    used.add(text);
+    cands.push(text);
+  }
+  if (cands.length < 3) return null;
+  const opts = shuffle([correct, ...shuffle(cands).slice(0, 3)]);
+  return {
+    kind: it.kind,
+    dir,
+    prompt,
+    options: opts,
+    answer: opts.indexOf(correct),
+    correct,
+    label: it.label,
+    zh: it.zh
+  };
+}
+
+// 依設定從已勾選範圍建立測驗。回傳 null 表示範圍內無法出題。
+async function buildQuizFromConfig(cfg) {
+  const sel = UNITS.filter(u => cfg.files.includes(u.file));
+  const datas = await Promise.all(sel.map(u => fetchJSON(u.file)));
+
+  const words = [];
+  const phrases = [];
+  sel.forEach((u, i) => {
+    (datas[i].items || []).forEach(it => {
+      const n = normItem(it);
+      if (!n.en || !n.zh) return;
+      if (it.kind === "word") words.push(n);
+      else if (it.kind === "phrase" && cfg.lesson && u.type === "課本") phrases.push(n);
+    });
+  });
+  if (cfg.magazine) {
+    // 雜誌片語單元（句型單元不納入測驗）
+    const pd = await fetchJSON("phrases.json");
+    (pd.items || []).forEach(it => {
+      const n = normItem(it);
+      if (it.kind === "phrase" && n.en && n.zh) phrases.push(n);
+    });
+  }
+
+  const W = dedupe(words, it => it.en.toLowerCase() + "|" + it.pos.toLowerCase());
+  const P = dedupe(phrases, it => it.en.toLowerCase());
+
+  // 同一英文字若有不同詞性，題目與選項上附上詞性以便區分
+  const enCount = {};
+  W.forEach(it => { const k = it.en.toLowerCase(); enCount[k] = (enCount[k] || 0) + 1; });
+  W.forEach(it => {
+    it.label = (enCount[it.en.toLowerCase()] > 1 && it.pos) ? `${it.en} (${it.pos})` : it.en;
+  });
+  P.forEach(it => { it.label = it.en; });
+
+  const candidates = shuffle([...W, ...P]);
+  const questions = [];
+  for (const it of candidates) {
+    if (questions.length >= cfg.count) break;
+    const dirs = cfg.lang === "mix" ? shuffle(["en2zh", "zh2en"]) : [cfg.lang];
+    for (const dir of dirs) {
+      const q = makeQuestion(it, dir, it.kind === "word" ? W : P);
+      if (q) { questions.push(q); break; }
+    }
+  }
+  if (!questions.length) return null;
+
+  const names = sel.map(u => u.title);
+  if (cfg.lesson) names.push("課本片語");
+  if (cfg.magazine) names.push("片語單元");
+
+  return {
+    cfg,
+    rangeText: `本次範圍為${names.join("、")}，共${questions.length}題`,
+    shortfall: questions.length < cfg.count
+      ? `因勾選範圍單字數量不足，所以僅有${questions.length}題`
+      : "",
+    questions,
+    answers: questions.map(() => null),
+    submitted: false
+  };
+}
+
+function saveQuiz() {
+  try { localStorage.setItem(QUIZ_KEY, JSON.stringify(quiz)); } catch (e) {}
+}
+function clearStored() {
+  try { localStorage.removeItem(QUIZ_KEY); } catch (e) {}
+}
+function loadSaved() {
+  try {
+    const s = JSON.parse(localStorage.getItem(QUIZ_KEY) || "null");
+    return s && Array.isArray(s.questions) ? s : null;
+  } catch (e) { return null; }
+}
+
+function enterQuiz() {
+  if (!quiz) quiz = loadSaved();
+  if (quiz && !quiz.submitted) return renderQuiz();
+  quiz = null;
+  renderSettings();
+}
+
+function sectionEl(title) {
+  const s = el("div", { class: "sec" });
+  s.append(el("h3", {}, title));
+  return s;
+}
+
+function radioGroup(name, options, def, cls) {
+  const wrap = el("div", { class: cls });
+  options.forEach(([v, t]) => {
+    const lab = el("label");
+    const inp = el("input", { type: "radio", name: name, value: v });
+    if (v === def) inp.checked = true;
+    lab.append(inp, document.createTextNode(t));
+    wrap.append(lab);
+  });
+  return wrap;
+}
+
+function getRadio(root, name) {
+  const c = root.querySelector(`input[name="${name}"]:checked`);
+  return c ? c.value : null;
+}
+
+// 一個單元區塊（課本或雜誌），含一鍵全選與「是否考片語」開關
+function makeBlock(type, title, switchLabel, onChange) {
+  const units = UNITS.filter(u => u.type === type);
+  const wrap = el("div", { class: "blk" });
+  const btn = el("button", { class: "selall", type: "button" }, "全選");
+  const head = el("div", { class: "blockhead" });
+  head.append(el("strong", {}, title), btn);
+  const grid = el("div", { class: "chks" });
+  const inputs = units.map(u => {
+    const inp = el("input", { type: "checkbox", value: u.file });
+    const lab = el("label");
+    lab.append(inp, document.createTextNode(u.title));
+    grid.append(lab);
+    return inp;
+  });
+  inputs.forEach(i => i.addEventListener("change", onChange));
+  btn.addEventListener("click", () => {
+    const all = inputs.length && inputs.every(i => i.checked);
+    inputs.forEach(i => { i.checked = !all; });
+    onChange();
+  });
+  wrap.append(head, grid);
+
+  const row = el("div", { class: "swrow" });
+  const sInp = el("input", { type: "checkbox" });
+  const sw = el("label", { class: "switch" });
+  sw.append(sInp, el("span", { class: "slider" }));
+  row.append(el("span", {}, switchLabel), sw);
+  wrap.append(row);
+
+  return { wrap, inputs, btn, sw: sInp };
+}
+
+function renderSettings() {
+  const root = el("div", { class: "quiz" });
+  const bar = el("div", { class: "bar" });
+  bar.append(el("h2", {}, "測驗設定"));
+  root.append(bar);
+
+  // 1. 語言
+  const s1 = sectionEl("1. 語言");
+  s1.append(radioGroup("lang", [
+    ["en2zh", "英譯中"],
+    ["zh2en", "中譯英"],
+    ["mix", "綜合（兩個都考，題目隨機）"]
+  ], "en2zh", "radios"));
+
+  // 2. 出題範圍
+  const s2 = sectionEl("2. 出題範圍");
+  const allRow = el("div", { class: "blockhead" });
+  const allBtn = el("button", { class: "selall", type: "button" }, "全選");
+  allRow.append(el("strong", {}, "課本＋雜誌"), allBtn);
+  s2.append(allRow);
+
+  let blockK, blockM, unitInputs;
+  const refresh = () => {
+    [blockK, blockM].forEach(b => {
+      b.btn.textContent = b.inputs.length && b.inputs.every(i => i.checked) ? "取消全選" : "全選";
+    });
+    allBtn.textContent = unitInputs.length && unitInputs.every(i => i.checked) ? "取消全選" : "全選";
+  };
+  blockK = makeBlock("課本", "課本", "是否考片語（課本片語）", refresh);
+  blockM = makeBlock("雜誌", "雜誌", "是否考片語（雜誌片語單元）", refresh);
+  unitInputs = [...blockK.inputs, ...blockM.inputs];
+  allBtn.addEventListener("click", () => {
+    const all = unitInputs.length && unitInputs.every(i => i.checked);
+    unitInputs.forEach(i => { i.checked = !all; });
+    refresh();
+  });
+  s2.append(blockK.wrap, blockM.wrap);
+
+  // 3. 題數與作答方式
+  const s3 = sectionEl("3. 題數與作答方式");
+  s3.append(el("div", { class: "sub" }, "題數"));
+  s3.append(radioGroup("count", [
+    ["10", "10 題"], ["20", "20 題"], ["30", "30 題"], ["40", "40 題"], ["50", "50 題"]
+  ], "20", "radios row"));
+  s3.append(el("div", { class: "sub" }, "作答方式"));
+  s3.append(radioGroup("mode", [
+    ["submit", "提交：全部作答後統一批改（提交前可更改答案）"],
+    ["instant", "即時：點選後立即顯示正解，不可更改"]
+  ], "submit", "radios"));
+
+  const msg = el("div", { class: "msg" });
+  const startBtn = el("button", { class: "primary", type: "button" }, "開始測驗");
+  startBtn.addEventListener("click", async () => {
+    const cfg = {
+      lang: getRadio(root, "lang"),
+      count: Number(getRadio(root, "count")),
+      mode: getRadio(root, "mode"),
+      files: unitInputs.filter(i => i.checked).map(i => i.value),
+      lesson: blockK.sw.checked,
+      magazine: blockM.sw.checked
+    };
+    if (!cfg.files.length && !cfg.lesson && !cfg.magazine) {
+      msg.textContent = "請至少勾選一個範圍";
+      return;
+    }
+    msg.textContent = "出題中…";
+    startBtn.disabled = true;
+    try {
+      const q = await buildQuizFromConfig(cfg);
+      if (!q) {
+        msg.textContent = "勾選範圍內的單字不足以出題（每題需要 4 個不同選項）";
+        startBtn.disabled = false;
+        return;
+      }
+      quiz = q;
+      saveQuiz();
+      renderQuiz();
+    } catch (e) {
+      msg.textContent = "出題失敗（" + e.message + "）";
+      startBtn.disabled = false;
+    }
+  });
+
+  root.append(s1, s2, s3, startBtn, msg);
+  main.replaceChildren(root);
+}
+
+function pick(i, j) {
+  if (!quiz || quiz.submitted) return;
+  if (quiz.cfg.mode === "instant" && quiz.answers[i] !== null) return;
+  quiz.answers[i] = j;
+  saveQuiz();
+  renderQuiz();
+}
+
+function submitQuiz() {
+  const unanswered = quiz.answers.filter(a => a === null).length;
+  if (unanswered && !confirm(`尚有 ${unanswered} 題未作答，確定提交？`)) return;
+  quiz.submitted = true;
+  clearStored(); // 提交後不再保留進度
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const root = el("div", { class: "quiz" });
+  const top = el("div", { class: "bar" });
+  top.append(el("h2", {}, "測驗"));
+  const back = el("button", { class: "playall", type: "button" }, quiz.submitted ? "回到設定" : "重新開始");
+  back.addEventListener("click", () => {
+    if (!quiz.submitted && !confirm("放棄本次測驗進度？")) return;
+    quiz = null;
+    clearStored();
+    renderSettings();
+  });
+  top.append(back);
+  root.append(top);
+
+  // 結果區（放在最上方）
+  const n = quiz.questions.length;
+  const correctCount = quiz.answers.filter((a, i) => a === quiz.questions[i].answer).length;
+  const allDone = quiz.answers.every(a => a !== null);
+  const showResult = quiz.submitted || (quiz.cfg.mode === "instant" && allDone);
+  if (showResult) {
+    const res = el("div", { class: "result" });
+    res.append(el("div", { class: "score" }, `答對 ${correctCount}/${n}`));
+    const wrong = quiz.questions
+      .map((q, i) => ({ q, i }))
+      .filter(({ q, i }) => quiz.answers[i] !== q.answer);
+    if (!wrong.length) {
+      res.append(el("div", { class: "meta" }, "全部答對！"));
+    } else {
+      res.append(el("div", { class: "meta" }, "錯題清單"));
+      const ol = el("ol");
+      wrong.forEach(({ q, i }) => {
+        const li = el("li");
+        li.textContent = `${q.prompt}　→　${q.correct}` + (quiz.answers[i] === null ? "（未作答）" : "");
+        ol.append(li);
+      });
+      res.append(ol);
+    }
+    root.append(res);
+  }
+
+  // 範圍與題數提示（第一題上方）
+  root.append(el("div", { class: "hint" }, quiz.rangeText));
+  if (quiz.shortfall) root.append(el("div", { class: "hint" }, quiz.shortfall));
+
+  // 題目清單
+  quiz.questions.forEach((q, i) => {
+    const card = el("div", { class: "q" });
+    const reveal = quiz.submitted || (quiz.cfg.mode === "instant" && quiz.answers[i] !== null);
+    const qp = el("div", { class: "qp" });
+    qp.append(el("span", { class: "n" }, (i + 1) + "."), document.createTextNode(q.prompt));
+    if (reveal) {
+      qp.append(el("span", { class: "mark" }, quiz.answers[i] === q.answer ? "✓ 正確" : "✗ 錯誤"));
+    }
+    card.append(qp);
+
+    const opts = el("div", { class: "opts" });
+    q.options.forEach((text, j) => {
+      const b = el("button", { class: "opt", type: "button" }, text);
+      if (quiz.answers[i] === j) b.classList.add("sel");
+      if (reveal) {
+        if (j === q.answer) b.classList.add("right");
+        else if (quiz.answers[i] === j) b.classList.add("wrong");
+      }
+      b.disabled = reveal;
+      b.addEventListener("click", () => pick(i, j));
+      opts.append(b);
+    });
+    card.append(opts);
+    root.append(card);
+  });
+
+  if (quiz.cfg.mode === "submit" && !quiz.submitted) {
+    const sb = el("button", { class: "submit", type: "button" }, "提交");
+    sb.addEventListener("click", submitQuiz);
+    root.append(sb);
+  }
+
+  main.replaceChildren(root);
+}
+
 async function init() {
-  const units = await (await fetch("data/units.json")).json();
+  UNITS = await fetchJSON("units.json");
+  const qg = el("optgroup", { label: "測驗" });
+  qg.append(el("option", { value: QUIZ }, "Quiz（隨機測驗）"));
+  unitSelect.append(qg);
   for (const type of ["課本", "雜誌", "片語"]) {
-    const group = units.filter(u => u.type === type);
+    const group = UNITS.filter(u => u.type === type);
     if (!group.length) continue;
     const og = el("optgroup", { label: type });
     group.forEach(u => og.append(el("option", { value: u.file }, u.title)));
@@ -221,10 +661,10 @@ async function init() {
   }
   unitSelect.addEventListener("change", () => loadUnit(unitSelect.value));
 
-  let start = units[0] && units[0].file;
+  let start = UNITS[0] && UNITS[0].file;
   try {
     const last = localStorage.getItem("lastUnit");
-    if (last && units.some(u => u.file === last)) start = last;
+    if (last === QUIZ || (last && UNITS.some(u => u.file === last))) start = last;
   } catch (e) {}
   if (start) {
     unitSelect.value = start;

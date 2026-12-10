@@ -1,0 +1,23 @@
+{
+  "title": "雜誌U3",
+  "items": [
+    { "kind": "word", "en": "symbolic", "pos": "adj.", "ipa": "/sɪmˈbɑlɪk/", "zh": "符號的；使用符號的；象徵性的；代表的" },
+    { "kind": "word", "en": "carve", "pos": "v.", "ipa": "/kɑrv/", "zh": "雕刻；刻寫" },
+    { "kind": "word", "en": "impulse", "pos": "n.", "ipa": "/ˈɪmpʌls/", "zh": "衝動；突然的強烈慾望" },
+    { "kind": "word", "en": "resemble", "pos": "v.", "ipa": "/rɪˈzɛmbəl/", "zh": "與……相像；與……相似" },
+    { "kind": "word", "en": "resemblance", "pos": "n.", "ipa": "/rɪˈzɛmbləns/", "zh": "相似之處" },
+    { "kind": "word", "en": "uncover", "pos": "v.", "ipa": "/ʌnˈkʌvər/", "zh": "發掘、挖出；揭露、發現（祕密或不為人知的事）" },
+    { "kind": "word", "en": "witness", "pos": "v.", "ipa": "/ˈwɪtnɪs/", "zh": "見證；目擊" },
+    { "kind": "word", "en": "witness", "pos": "n.", "ipa": "/ˈwɪtnɪs/", "zh": "目擊者" },
+    { "kind": "word", "en": "humanity", "pos": "n.", "ipa": "/hjuˈmænəti/", "zh": "（總稱）人、人類；人性" },
+    { "kind": "word", "en": "rugged", "pos": "adj.", "ipa": "/ˈrʌɡɪd/", "zh": "崎嶇不平的；難以行走的" },
+    { "kind": "word", "en": "wilderness", "pos": "n.", "ipa": "/ˈwɪldərnəs/", "zh": "荒野、荒地；未開發地區" },
+    { "kind": "word", "en": "competitive", "pos": "adj.", "ipa": "/kəmˈpɛtətɪv/", "zh": "競技的；競爭的；好勝的" },
+    { "kind": "word", "en": "triple", "pos": "v.", "ipa": "/ˈtrɪpəl/", "zh": "使變成三倍；使增加至三倍" },
+    { "kind": "word", "en": "executive", "pos": "n.", "ipa": "/ɪɡˈzɛkjətɪv/", "zh": "（公司）高階主管；管理者、經理" },
+    { "kind": "word", "en": "deadly", "pos": "adj.", "ipa": "/ˈdɛdli/", "zh": "致命的；致死的" },
+    { "kind": "word", "en": "nowhere", "pos": "adv.", "ipa": "/ˈnoʊˌwɛr/", "zh": "任何地方都不；無處" },
+    { "kind": "word", "en": "nowhere", "pos": "n.", "ipa": "/ˈnoʊˌwɛr/", "zh": "不存在或未知的地方" },
+    { "kind": "word", "en": "gear", "pos": "n.", "ipa": "/ɪr/", "zh": "（特定活動的）裝備、用具、服裝" }
+  ]
+}

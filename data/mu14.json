@@ -1,0 +1,14 @@
+{
+  "title": "雜誌U14",
+  "items": [
+    { "kind": "word", "en": "substantial", "pos": "adj.", "ipa": "/səbˈstænʃəl/", "zh": "大量的、可觀的；重大的" },
+    { "kind": "word", "en": "demanding", "pos": "adj.", "ipa": "/dɪˈmændɪŋ/", "zh": "耗費精力的；要求高的" },
+    { "kind": "word", "en": "relieve", "pos": "v.", "ipa": "/rɪˈliv/", "zh": "緩和、抒解、緩解；減輕" },
+    { "kind": "word", "en": "rewarding", "pos": "adj.", "ipa": "/rɪˈwɔrdɪŋ/", "zh": "有收穫的；值得做的；有報酬的" },
+    { "kind": "word", "en": "adequate", "pos": "adj.", "ipa": "/ˈædɪkwɪt/", "zh": "充分的、足夠的；符合需求的" },
+    { "kind": "word", "en": "caring", "pos": "adj.", "ipa": "/ˈkɛrɪŋ/", "zh": "關愛的、關心他人的" },
+    { "kind": "word", "en": "grant", "pos": "v.", "ipa": "/ɡrænt/", "zh": "准予、授予、同意" },
+    { "kind": "word", "en": "doom", "pos": "n.", "ipa": "/dum/", "zh": "死亡；毀滅；厄運；不可避免的悲慘結局" },
+    { "kind": "word", "en": "doomsday", "pos": "n.", "ipa": "/ˈdumzˌdeɪ/", "zh": "世界末日" }
+  ]
+}

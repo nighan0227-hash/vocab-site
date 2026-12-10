@@ -1,0 +1,19 @@
+{
+  "title": "雜誌U12",
+  "items": [
+    { "kind": "word", "en": "icon", "pos": "n.", "ipa": "/ˈaɪkɑn/", "zh": "具代表性的人或事物；圖示；偶像" },
+    { "kind": "word", "en": "marketing", "pos": "n.", "ipa": "/ˈmɑrkɪtɪŋ/", "zh": "行銷、行銷活動" },
+    { "kind": "word", "en": "influential", "pos": "adj.", "ipa": "/ˌɪnfluˈɛnʃəl/", "zh": "具有影響力的" },
+    { "kind": "word", "en": "campaign", "pos": "n.", "ipa": "/kæmˈpeɪn/", "zh": "（商業）宣傳活動；（政治、社會等）運動" },
+    { "kind": "word", "en": "popularity", "pos": "n.", "ipa": "/ˌpɑpjəˈlɛrəti/", "zh": "流行、普及、受歡迎的程度" },
+    { "kind": "word", "en": "feast", "pos": "n.", "ipa": "/fist/", "zh": "盛宴、宴席；節慶大餐" },
+    { "kind": "word", "en": "purchase", "pos": "v.", "ipa": "/ˈpɜrtʃəs/", "zh": "購買、採購" },
+    { "kind": "word", "en": "purchase", "pos": "n.", "ipa": "/ˈpɜrtʃəs/", "zh": "購買；購買的商品" },
+    { "kind": "word", "en": "symbolize", "pos": "v.", "ipa": "/ˈsɪmbəˌlaɪz/", "zh": "象徵、代表" },
+    { "kind": "word", "en": "series", "pos": "n.", "ipa": "/ˈsɪriz/", "zh": "一系列、一連串；系列節目、影集；系列書籍" },
+    { "kind": "word", "en": "celebration", "pos": "n.", "ipa": "/ˌsɛləˈbreɪʃən/", "zh": "慶祝活動、慶典；慶祝" },
+    { "kind": "word", "en": "delight", "pos": "n.", "ipa": "/dɪˈlaɪt/", "zh": "令人開心的事物；樂事；欣喜、愉快" },
+    { "kind": "word", "en": "differ", "pos": "v.", "ipa": "/ˈdɪfər/", "zh": "不同；與……不同、有區別" },
+    { "kind": "word", "en": "decoration", "pos": "n.", "ipa": "/ˌdɛkəˈreɪʃən/", "zh": "裝飾品；裝飾、布置" }
+  ]
+}

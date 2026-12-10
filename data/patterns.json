@@ -1,0 +1,25 @@
+{
+  "title": "句型單元",
+  "items": [
+    { "kind": "phrase", "en": "It pays + to V.", "zh": "做某事是值得的；做某事有正面效益", "exs": [
+      { "en": "It pays to compare prices before you buy something.", "zh": "買東西前貨比三家是值得的。" }
+    ] },
+    { "kind": "phrase", "en": "It is rewarding + to V.", "zh": "做某事是有收穫的、令人滿足的", "exs": [
+      { "en": "It is worthwhile to learn how to cook a few simple meals.", "zh": "學會煮幾道簡單的家常菜是很值得的。" }
+    ] },
+    { "kind": "phrase", "en": "rather than", "zh": "而非……；（寧可……）也不要……", "exs": [
+      { "en": "The company has focused on improving its existing products rather than creating new ones.", "zh": "這家公司一直專注於改良現有產品，而不是開發新產品。" },
+      { "en": "Kumar always tries to solve problems on his own rather than ask for help.", "zh": "庫瑪總是試著自己解決問題，而不是尋求協助。" }
+    ] },
+    { "kind": "phrase", "en": "be far from + adj./N./V-ing", "zh": "遠非……；一點也不……", "exs": [
+      { "en": "Lacey's first attempt was far from perfect, but she learned a lot from it.", "zh": "蕾西的第一次嘗試一點也不完美，但她從中學到了很多。" },
+      { "en": "Tim's story about what happened was far from the truth.", "zh": "提姆對事情經過的描述與事實相差甚遠。" },
+      { "en": "Far from being angry, Louis was actually happy that you told him why you were upset with him.", "zh": "路易斯完全沒生氣，他其實很高興你把對他不滿的原因告訴他。" }
+    ] },
+    { "kind": "phrase", "en": "come to mind", "zh": "浮現在腦中；想到……", "exs": [
+      { "en": "Several possible solutions came to mind while I was working on the problem.", "zh": "當我在處理這個問題時，腦中浮現了幾種可能的解決方法。" },
+      { "en": "When Olivia said she needed help with her car, Doug came to mind.", "zh": "奧莉維亞說她需要有人幫忙處理車子的問題時，我就想到了道格。" },
+      { "en": "As I looked at the old photographs, warm memories of my grandparents came to my mind.", "zh": "當我看著那些老照片時，腦中浮現了與祖父母相處的溫馨回憶。" }
+    ] }
+  ]
+}

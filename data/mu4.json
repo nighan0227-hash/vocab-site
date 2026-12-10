@@ -1,0 +1,21 @@
+{
+  "title": "雜誌U4",
+  "items": [
+    { "kind": "word", "en": "adapt", "pos": "v.", "ipa": "/əˈdæpt/", "zh": "適應；改編；調整" },
+    { "kind": "word", "en": "adaptation", "pos": "n.", "ipa": "/ˌædæpˈteɪʃən/", "zh": "適應；改編" },
+    { "kind": "word", "en": "microscope", "pos": "n.", "ipa": "/ˈmaɪkrəˌskoʊp/", "zh": "顯微鏡" },
+    { "kind": "word", "en": "microscopic", "pos": "adj.", "ipa": "/ˌmaɪkrəˈskɑpɪk/", "zh": "極小的；用顯微鏡才能看見的" },
+    { "kind": "word", "en": "hook", "pos": "n.", "ipa": "/hʊk/", "zh": "鉤子、掛鉤" },
+    { "kind": "word", "en": "loop", "pos": "n.", "ipa": "/lup/", "zh": "圓圈、環形物" },
+    { "kind": "word", "en": "fabric", "pos": "n.", "ipa": "/ˈfæbrɪk/", "zh": "布料、織物" },
+    { "kind": "word", "en": "fasten", "pos": "v.", "ipa": "/ˈfæsən/", "zh": "扣牢、繫緊" },
+    { "kind": "word", "en": "boom", "pos": "n.", "ipa": "/bum/", "zh": "隆隆聲、轟鳴聲" },
+    { "kind": "word", "en": "muddy", "pos": "adj.", "ipa": "/ˈmʌdi/", "zh": "混濁的；泥濘的、沾滿泥巴的" },
+    { "kind": "word", "en": "remarkably", "pos": "adv.", "ipa": "/rɪˈmɑrkəbli/", "zh": "非常地、非比尋常地" },
+    { "kind": "word", "en": "remarkable", "pos": "adj.", "ipa": "/rɪˈmɑrkəbəl/", "zh": "非凡的；出色的；引人注目的" },
+    { "kind": "word", "en": "cling", "pos": "v.", "ipa": "/klɪŋ/", "zh": "抓緊；依附、附著" },
+    { "kind": "word", "en": "grip", "pos": "n.", "ipa": "/ɡrɪp/", "zh": "緊握、緊抓；握力、抓地力" },
+    { "kind": "word", "en": "rescue", "pos": "n., v.", "ipa": "/ˈrɛskju/", "zh": "救援、營救" },
+    { "kind": "word", "en": "sustainable", "pos": "adj.", "ipa": "/səˈsteɪnəbəl/", "zh": "可持續的；能長期維持的" }
+  ]
+}

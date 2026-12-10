@@ -1,0 +1,122 @@
+{
+  "title": "片語單元",
+  "items": [
+    { "kind": "phrase", "en": "pose a danger to N.", "zh": "對……造成危險", "exs": [
+      { "en": "Air pollution can pose a danger to human health.", "zh": "空氣汙染可能會對人類健康造成危害。" }
+    ] },
+    { "kind": "phrase", "en": "result in", "zh": "導致、造成", "exs": [
+      { "en": "Too much screen time can result in problems with sleep.", "zh": "使用螢幕時間過長可能會導致睡眠問題。" }
+    ] },
+    { "kind": "phrase", "en": "in one sitting", "zh": "一口氣、一次不中斷地", "exs": [
+      { "en": "The novel was so exciting that I finished it in one sitting.", "zh": "這本小說很有趣，結果我一口氣就把它看完了。" }
+    ] },
+    { "kind": "phrase", "en": "(only) half the battle", "zh": "只是成功的一半；只是完成關鍵的一步", "exs": [
+      { "en": "Starting a new business is only half the battle; making it successful is the real challenge.", "zh": "創業只是成功的一半；讓事業成功才是真正的挑戰。" }
+    ] },
+    { "kind": "phrase", "en": "in sb's favor", "zh": "對某人有利", "exs": [
+      { "en": "A good education can work in your favor when you're looking for a job.", "zh": "良好的教育背景在求職時可能對你很有利。" },
+      { "en": "His lack of relevant work experience may work against him during the interview.", "zh": "他缺乏相關工作經驗，在面試時可能會對他不利。" }
+    ] },
+    { "kind": "phrase", "en": "make sth count", "zh": "充分利用……；讓……發揮最大價值", "exs": [
+      { "en": "You don't have much time left to finish, so make every minute count.", "zh": "你沒剩多少時間可以完成了，所以要讓每一分鐘都發揮最大的價值。" }
+    ] },
+    { "kind": "phrase", "en": "take pleasure in N./V-ing", "zh": "從……中獲得快樂、樂於做……", "exs": [
+      { "en": "Reggie takes pleasure in reading novels whenever he has free time.", "zh": "每當瑞吉有空時，就喜歡閱讀小說。" }
+    ] },
+    { "kind": "phrase", "en": "date back (to ...)", "zh": "追溯到（過去某個時間）；始於……", "exs": [
+      { "en": "These stone walls date back more than two thousand years, and they remind us of the ancient past.", "zh": "這些石牆可追溯至兩千多年前，也讓我們想起悠久的歷史。" },
+      { "en": "Some of the buildings in the old town date from the 17th century.", "zh": "舊城區的一些建築可追溯至十七世紀。" }
+    ] },
+    { "kind": "phrase", "en": "look to sth (for N.)", "zh": "向某事物尋求……", "exs": [
+      { "en": "The company is looking to new markets for opportunities to expand.", "zh": "這家公司正從新市場尋找拓展業務的機會。" }
+    ] },
+    { "kind": "phrase", "en": "take/draw inspiration from", "zh": "從……汲取靈感", "exs": [
+      { "en": "Many modern artists draw inspiration from traditional art and culture.", "zh": "許多現代藝術家從傳統藝術與文化中汲取靈感。" }
+    ] },
+    { "kind": "phrase", "en": "take sb/sth for granted", "zh": "將……視為理所當然", "exs": [
+      { "en": "Isabel often reminds herself not to take for granted the help that others give her.", "zh": "依莎貝爾常提醒自己，不要把別人給予她的幫助視為理所當然。" },
+      { "en": "Don't take the people in your life for granted—show them that you care about them.", "zh": "不要把生命中的人視為理所當然——要讓他們知道你在乎他們。" },
+      { "en": "Some students take it for granted that their parents will solve every problem for them.", "zh": "有些學生理所當然地認為父母會替他們解決所有問題。" }
+    ] },
+    { "kind": "phrase", "en": "(much) to the surprise of sb", "zh": "令某人（大感）驚訝的是", "exs": [
+      { "en": "The small restaurant suddenly became very popular, much to the surprise of its owner.", "zh": "這間小餐廳突然變得非常受歡迎，令老闆大感意外。" },
+      { "en": "To her disappointment, her best friend could not come to the birthday party on Saturday evening.", "zh": "令她失望的是，她最好的朋友星期六晚上無法參加生日派對。" }
+    ] },
+    { "kind": "phrase", "en": "make a name for oneself", "zh": "嶄露頭角、成名", "exs": [
+      { "en": "After moving to the city, she soon made a name for herself as a talented artist.", "zh": "搬到這座城市後，她很快就以才華洋溢的藝術家身分嶄露頭角。" },
+      { "en": "That actor made his name by acting silly onstage.", "zh": "那名演員靠著在舞臺上搞笑的演出而成名。" }
+    ] },
+    { "kind": "phrase", "en": "stand out", "zh": "引人注目；脫穎而出", "exs": [
+      { "en": "Owen's bright yellow cap made him stand out when he walked down the busy street.", "zh": "歐文的鮮黃色帽子讓他走在熱鬧的街道上時格外顯眼。" }
+    ] },
+    { "kind": "phrase", "en": "break into N.", "zh": "進入（某個行業、領域）；開始從事……", "exs": [
+      { "en": "Hugh dreams of breaking into the movie industry as an actor.", "zh": "修夢想成為演員，進入電影圈發展。" }
+    ] },
+    { "kind": "phrase", "en": "hold sb/sth back", "zh": "阻礙……、阻止……", "exs": [
+      { "en": "Fear of failure can hold people back from trying new things.", "zh": "害怕失敗可能會阻礙人們嘗試新事物。" },
+      { "en": "High costs may hold the company back from expanding into new markets.", "zh": "高昂的成本可能會阻礙這家公司拓展新市場。" }
+    ] },
+    { "kind": "phrase", "en": "pay off", "zh": "獲得回報；取得成果", "exs": [
+      { "en": "Studying regularly will likely pay off when you take the final exam.", "zh": "規律讀書很可能會在期末考時帶來好的成果。" }
+    ] },
+    { "kind": "phrase", "en": "dispose of", "zh": "清除、丟棄；處理", "exs": [
+      { "en": "The factory must find a safer way to dispose of its chemical waste.", "zh": "工廠必須找到更安全的方法來處理化學廢料。" },
+      { "en": "My sister got rid of some old clothes that she no longer wore.", "zh": "妹妹把一些她不再穿的舊衣服丟掉了。" }
+    ] },
+    { "kind": "phrase", "en": "not to mention N./V-ing", "zh": "更不用說、遑論", "exs": [
+      { "en": "She has three exams to study for this week, not to mention several homework assignments.", "zh": "她這星期要準備三場考試，更不用說還有好幾項作業。" },
+      { "en": "The job is stressful, not to mention working long hours every day.", "zh": "這份工作壓力很大，更不用說每天還要長時間工作。" }
+    ] },
+    { "kind": "phrase", "en": "in the long run", "zh": "長期來說；從長遠來看", "exs": [
+      { "en": "Saving a little money each month can make a big difference in the long run.", "zh": "每個月存一點錢，長期下來可能會有很大的不同。" },
+      { "en": "These ideas will only fix the problem in the short term.", "zh": "這些想法只能暫時解決問題。" }
+    ] },
+    { "kind": "phrase", "en": "wipe out", "zh": "徹底消除、抹去；摧毀", "exs": [
+      { "en": "The business's sudden failure wiped out most of the family's savings.", "zh": "這家企業突然倒閉，使這個家庭大部分的積蓄都化為烏有。" },
+      { "en": "The storm wiped out the entire strawberry crop for this year.", "zh": "這場暴風雨摧毀了今年所有的草莓收成。" }
+    ] },
+    { "kind": "phrase", "en": "take control of sth", "zh": "控制、掌控某事物", "exs": [
+      { "en": "When the discussion became too noisy, the teacher took control of the classroom.", "zh": "當討論變得過於吵鬧時，老師掌控了教室的秩序。" },
+      { "en": "By creating a monthly budget, Sarah finally has control over her personal spending habits.", "zh": "藉由制定每月預算，莎拉終於掌控了自己個人的消費習慣。" },
+      { "en": "The team lost control of the game in the final few minutes.", "zh": "球隊在比賽最後幾分鐘失去了主導權。" }
+    ] },
+    { "kind": "phrase", "en": "combine A with B", "zh": "將 A 和 B 結合", "exs": [
+      { "en": "Roy combined some fresh vegetables with a tasty sauce to create a flavorful dish.", "zh": "羅伊將新鮮蔬菜與美味醬汁結合，做出一道風味十足的料理。" },
+      { "en": "Colorful tiles are combined with large windows in the building's design.", "zh": "這棟建築的設計結合了彩色磁磚和大窗戶。" }
+    ] },
+    { "kind": "phrase", "en": "be confined to N.", "zh": "被限制、侷限於……", "exs": [
+      { "en": "Scientists have found that the effects of climate change are not confined to coastal regions.", "zh": "科學家發現，氣候變遷的影響並不僅限於沿海地區。" }
+    ] },
+    { "kind": "phrase", "en": "live on", "zh": "延續；存留下來", "exs": [
+      { "en": "Plato's ideas live on through the various texts he left behind.", "zh": "柏拉圖的思想透過他留下的各種著作流傳至今。" }
+    ] },
+    { "kind": "phrase", "en": "be marked by", "zh": "以……為特徵", "exs": [
+      { "en": "The 20th century was marked by major technological developments.", "zh": "二十世紀以重大的科技發展為特徵。" }
+    ] },
+    { "kind": "phrase", "en": "feed on N.", "zh": "以……為食；靠吃……維生", "exs": [
+      { "en": "Pandas spend lots of time feeding on bamboo, which makes up most of their diet.", "zh": "貓熊花很多時間吃竹子，而竹子是牠們主要的食物來源。" }
+    ] },
+    { "kind": "phrase", "en": "top sth with sth", "zh": "在……上面加上……；在……上覆蓋……", "exs": [
+      { "en": "The bowl of noodles was topped with a fried egg and green onions.", "zh": "那碗麵上面放了一顆煎蛋和蔥花。" }
+    ] },
+    { "kind": "phrase", "en": "to this day", "zh": "直到今天、至今", "exs": [
+      { "en": "To this day, the painting remains one of the artist's most famous works.", "zh": "時至今日，這幅畫仍是這位藝術家最著名的作品之一。" }
+    ] },
+    { "kind": "phrase", "en": "on command", "zh": "聽從指令、一收到指令就……", "exs": [
+      { "en": "Our dog Bella can sit, stay, and roll over on command.", "zh": "我們的狗貝拉只要一收到指令，就會坐下、停留和翻滾。" },
+      { "en": "The factory robotic arms sort and package products on command.", "zh": "工廠的機械手臂能依照指令為產品分類並包裝。" }
+    ] },
+    { "kind": "phrase", "en": "have/keep sth up one's sleeve", "zh": "藏有妙計、留有一手、備有祕密武器", "exs": [
+      { "en": "Our next game will be tough, but the coach has a few tricks up his sleeve to help us win.", "zh": "我們的下一場比賽會很艱難，但教練還留有幾招妙計，可以幫助我們贏得比賽。" },
+      { "en": "I don't like negotiating with Ken because he always has a card up his sleeve.", "zh": "我不喜歡和肯恩談判，因為他總是留有一手。" }
+    ] },
+    { "kind": "phrase", "en": "fall behind", "zh": "落後、跟不上", "exs": [
+      { "en": "Samantha fell behind in math after missing several classes.", "zh": "莎曼珊缺了好幾堂課後，數學課業的進度落後了。" },
+      { "en": "We fell behind on our work, which makes it difficult to finish everything by Friday.", "zh": "我們的工作進度落後，難以在星期五前完成所有事情。" },
+      { "en": "Mr. Stone fell behind with his bills when he lost his job.", "zh": "史東先生失業後就開始拖欠帳單。" }
+    ] },
+    { "kind": "phrase", "en": "cling to sb/sth", "zh": "緊緊依附、抓著……", "exs": [
+      { "en": "The baby monkey clung to its mother while she moved between branches.", "zh": "小猴子緊緊抓著媽媽，媽媽則在樹枝間移動。" }
+    ] }
+  ]
+}

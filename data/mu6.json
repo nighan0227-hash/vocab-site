@@ -1,0 +1,23 @@
+{
+  "title": "雜誌U6",
+  "items": [
+    { "kind": "word", "en": "accompany", "pos": "v.", "ipa": "/əˈkʌmpəni/", "zh": "為……伴奏；陪伴；伴隨" },
+    { "kind": "word", "en": "company", "pos": "n.", "ipa": "/ˈkʌmpəni/", "zh": "陪伴；作伴" },
+    { "kind": "word", "en": "glimpse", "pos": "n.", "ipa": "/ɡlɪmps/", "zh": "一瞥、一見" },
+    { "kind": "word", "en": "glimpse", "pos": "v.", "ipa": "/ɡlɪmps/", "zh": "瞥見" },
+    { "kind": "word", "en": "entertainer", "pos": "n.", "ipa": "/ˌɛntərˈteɪnər/", "zh": "表演者、藝人" },
+    { "kind": "word", "en": "rhythm", "pos": "n.", "ipa": "/ˈrɪðəm/", "zh": "節奏、韻律；節拍" },
+    { "kind": "word", "en": "distinctive", "pos": "adj.", "ipa": "/dɪˈstɪŋktɪv/", "zh": "與眾不同的、獨特的" },
+    { "kind": "word", "en": "distinction", "pos": "n.", "ipa": "/dɪˈstɪŋkʃən/", "zh": "區別、差別、不同" },
+    { "kind": "word", "en": "embrace", "pos": "v.", "ipa": "/ɪmˈbreɪs/", "zh": "樂意採納、欣然接受；擁抱" },
+    { "kind": "word", "en": "obstacle", "pos": "n.", "ipa": "/ˈɑbstɪkəl/", "zh": "障礙、阻礙；障礙物" },
+    { "kind": "word", "en": "limitation", "pos": "n.", "ipa": "/ˌlɪməˈteɪʃən/", "zh": "限制、限制因素；局限" },
+    { "kind": "word", "en": "lyric", "pos": "n.", "ipa": "/ˈlɪrɪk/", "zh": "歌詞；抒情詩" },
+    { "kind": "word", "en": "worldwide", "pos": "adj.", "ipa": "/ˈwɜrldˌwaɪd/", "zh": "世界各地的、全世界的" },
+    { "kind": "word", "en": "worldwide", "pos": "adv.", "ipa": "/ˈwɜrldˌwaɪd/", "zh": "在世界各地、遍及全球地" },
+    { "kind": "word", "en": "tournament", "pos": "n.", "ipa": "/ˈtɜrnəmənt/", "zh": "錦標賽" },
+    { "kind": "word", "en": "foundation", "pos": "n.", "ipa": "/faʊnˈdeɪʃən/", "zh": "基金會；基礎、根基；創立、建立" },
+    { "kind": "word", "en": "potential", "pos": "n.", "ipa": "/pəˈtɛnʃəl/", "zh": "潛力、潛能" },
+    { "kind": "word", "en": "potential", "pos": "adj.", "ipa": "/pəˈtɛnʃəl/", "zh": "潛在的、可能的" }
+  ]
+}

@@ -4,5 +4,18 @@
   { "title": "課本第九課", "type": "課本", "file": "l09.json" },
   { "title": "課本R3", "type": "課本", "file": "r03.json" },
   { "title": "雜誌U1", "type": "雜誌", "file": "mu1.json" },
-  { "title": "雜誌U2", "type": "雜誌", "file": "mu2.json" }
+  { "title": "雜誌U2", "type": "雜誌", "file": "mu2.json" },
+  { "title": "雜誌U3", "type": "雜誌", "file": "mu3.json" },
+  { "title": "雜誌U4", "type": "雜誌", "file": "mu4.json" },
+  { "title": "雜誌U5", "type": "雜誌", "file": "mu5.json" },
+  { "title": "雜誌U6", "type": "雜誌", "file": "mu6.json" },
+  { "title": "雜誌U7", "type": "雜誌", "file": "mu7.json" },
+  { "title": "雜誌U9", "type": "雜誌", "file": "mu9.json" },
+  { "title": "雜誌U10", "type": "雜誌", "file": "mu10.json" },
+  { "title": "雜誌U11", "type": "雜誌", "file": "mu11.json" },
+  { "title": "雜誌U12", "type": "雜誌", "file": "mu12.json" },
+  { "title": "雜誌U13", "type": "雜誌", "file": "mu13.json" },
+  { "title": "雜誌U14", "type": "雜誌", "file": "mu14.json" },
+  { "title": "片語單元", "type": "片語", "file": "phrases.json" },
+  { "title": "句型單元", "type": "片語", "file": "patterns.json" }
 ]

@@ -1,0 +1,16 @@
+{
+  "title": "雜誌U11",
+  "items": [
+    { "kind": "word", "en": "elementary", "pos": "adj.", "ipa": "/ˌɛləˈmɛntəri/", "zh": "初級的、基礎的" },
+    { "kind": "word", "en": "eventually", "pos": "adv.", "ipa": "/ɪˈvɛntʃuəli/", "zh": "最後、最終" },
+    { "kind": "word", "en": "fantastic", "pos": "adj.", "ipa": "/fænˈtæstɪk/", "zh": "極好的、了不起的" },
+    { "kind": "word", "en": "distract", "pos": "v.", "ipa": "/dɪˈstrækt/", "zh": "使分心；使轉移注意力" },
+    { "kind": "word", "en": "content", "pos": "n.", "ipa": "/ˈkɑntɛnt/", "zh": "內容；含量、成分；目錄" },
+    { "kind": "word", "en": "professionally", "pos": "adv.", "ipa": "/prəˈfɛʃənəli/", "zh": "專業地；以專業的方式" },
+    { "kind": "word", "en": "multiple", "pos": "adj.", "ipa": "/ˈmʌltəpəl/", "zh": "多個的、多種的" },
+    { "kind": "word", "en": "absolutely", "pos": "adv.", "ipa": "/ˈæbsəˌlutli/", "zh": "當然、沒錯" },
+    { "kind": "word", "en": "embarrassing", "pos": "adj.", "ipa": "/ɪmˈbɛrəsɪŋ/", "zh": "令人尷尬的；令人難堪的" },
+    { "kind": "word", "en": "embarrassed", "pos": "adj.", "ipa": "/ɪmˈbɛrəst/", "zh": "感到尷尬的" },
+    { "kind": "word", "en": "embarrass", "pos": "v.", "ipa": "/ɪmˈbɛrəs/", "zh": "使尷尬；使難堪" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "雜誌U10",
+  "items": [
+    { "kind": "word", "en": "permanently", "pos": "adv.", "ipa": "/ˈpɜrmənəntli/", "zh": "一直、永久地；長期不變地" },
+    { "kind": "word", "en": "annoyed", "pos": "adj.", "ipa": "/əˈnɔɪd/", "zh": "感到生氣的；感到厭煩的" },
+    { "kind": "word", "en": "annoying", "pos": "adj.", "ipa": "/əˈnɔɪɪŋ/", "zh": "令人惱怒的；煩人的" },
+    { "kind": "word", "en": "harsh", "pos": "adj.", "ipa": "/hɑrʃ/", "zh": "嚴酷的、惡劣的；嚴厲的" },
+    { "kind": "word", "en": "sturdy", "pos": "adj.", "ipa": "/ˈstɜrdi/", "zh": "結實的、強壯的；堅固的" },
+    { "kind": "word", "en": "minimize", "pos": "v.", "ipa": "/ˈmɪnəˌmaɪz/", "zh": "使降到最低；將（影響或數量）減至最小" },
+    { "kind": "word", "en": "blend", "pos": "v.", "ipa": "/blɛnd/", "zh": "融為一體；融合、混合" },
+    { "kind": "word", "en": "blend", "pos": "n.", "ipa": "/blɛnd/", "zh": "混合、融合；混合物" },
+    { "kind": "word", "en": "behavior", "pos": "n.", "ipa": "/bɪˈheɪvjər/", "zh": "行為；舉止" },
+    { "kind": "word", "en": "predator", "pos": "n.", "ipa": "/ˈprɛdətər/", "zh": "掠食性動物、捕食者；掠奪者" },
+    { "kind": "word", "en": "prey", "pos": "n.", "ipa": "/preɪ/", "zh": "獵物；被捕食的動物" },
+    { "kind": "word", "en": "sneak", "pos": "v.", "ipa": "/snik/", "zh": "潛行；偷偷溜走；偷拿、偷帶" },
+    { "kind": "word", "en": "secure", "pos": "v.", "ipa": "/sɪˈkjʊr/", "zh": "確保；保護；獲得、爭取到" },
+    { "kind": "word", "en": "physical", "pos": "adj.", "ipa": "/ˈfɪzɪkəl/", "zh": "身體上的；實體的；物理的" },
+    { "kind": "word", "en": "habitat", "pos": "n.", "ipa": "/ˈhæbəˌtæt/", "zh": "棲息地、生長地" },
+    { "kind": "word", "en": "accidental", "pos": "adj.", "ipa": "/ˌæksəˈdɛntəl/", "zh": "偶然的、意外的；非故意的" },
+    { "kind": "word", "en": "conservation", "pos": "n.", "ipa": "/ˌkɑnsərˈveɪʃən/", "zh": "保育；保護、保存" }
+  ]
+}

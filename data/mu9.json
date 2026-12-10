@@ -1,0 +1,18 @@
+{
+  "title": "雜誌U9",
+  "items": [
+    { "kind": "word", "en": "fantasy", "pos": "n.", "ipa": "/ˈfæntəsi/", "zh": "奇幻文學或作品；幻想" },
+    { "kind": "word", "en": "cathedral", "pos": "n.", "ipa": "/kəˈθidrəl/", "zh": "主教座堂、大教堂" },
+    { "kind": "word", "en": "artistic", "pos": "adj.", "ipa": "/ɑrˈtɪstɪk/", "zh": "藝術的、與藝術相關的；具有藝術天賦或鑑賞力的" },
+    { "kind": "word", "en": "consequently", "pos": "adv.", "ipa": "/ˈkɑnsəˌkwɛntli/", "zh": "因此、結果" },
+    { "kind": "word", "en": "residence", "pos": "n.", "ipa": "/ˈrɛzɪdəns/", "zh": "住所、住宅；居住地" },
+    { "kind": "word", "en": "architecture", "pos": "n.", "ipa": "/ˈɑrkɪˌtɛktʃər/", "zh": "建築風格；建築學" },
+    { "kind": "word", "en": "landmark", "pos": "n.", "ipa": "/ˈlændˌmɑrk/", "zh": "地標；里程碑" },
+    { "kind": "word", "en": "prime", "pos": "adj.", "ipa": "/praɪm/", "zh": "最好的；主要的；典型的、絕佳的" },
+    { "kind": "word", "en": "curve", "pos": "v.", "ipa": "/kɜrv/", "zh": "彎曲；使彎曲" },
+    { "kind": "word", "en": "portray", "pos": "v.", "ipa": "/pɔrˈtreɪ/", "zh": "描繪、刻畫；飾演" },
+    { "kind": "word", "en": "passionate", "pos": "adj.", "ipa": "/ˈpæʃənɪt/", "zh": "熱情的、充滿激情的；熱衷的" },
+    { "kind": "word", "en": "performer", "pos": "n.", "ipa": "/pərˈfɔrmər/", "zh": "表演者、演出者" },
+    { "kind": "word", "en": "monument", "pos": "n.", "ipa": "/ˈmɑnjəmənt/", "zh": "紀念碑、紀念物；歷史遺跡" }
+  ]
+}

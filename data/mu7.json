@@ -1,0 +1,19 @@
+{
+  "title": "雜誌U7",
+  "items": [
+    { "kind": "word", "en": "bin", "pos": "n.", "ipa": "/bɪn/", "zh": "垃圾桶；容器、箱子；儲存箱" },
+    { "kind": "word", "en": "pedestrian", "pos": "n.", "ipa": "/pəˈdɛstriən/", "zh": "行人、步行者" },
+    { "kind": "word", "en": "household", "pos": "adj.", "ipa": "/ˈhaʊsˌhoʊld/", "zh": "家庭的、家用的" },
+    { "kind": "word", "en": "household", "pos": "n.", "ipa": "/ˈhaʊsˌhoʊld/", "zh": "一家人、家庭" },
+    { "kind": "word", "en": "pest", "pos": "n.", "ipa": "/pɛst/", "zh": "有害的小動物或昆蟲、害蟲" },
+    { "kind": "word", "en": "discard", "pos": "v.", "ipa": "/dɪˈskɑrd/", "zh": "丟棄、扔掉" },
+    { "kind": "word", "en": "warning", "pos": "n.", "ipa": "/ˈwɔrnɪŋ/", "zh": "警告、告誡；提醒" },
+    { "kind": "word", "en": "inconvenience", "pos": "n.", "ipa": "/ˌɪnkənˈviniəns/", "zh": "不便、麻煩" },
+    { "kind": "word", "en": "convenient", "pos": "adj.", "ipa": "/kənˈviniənt/", "zh": "方便的、便利的" },
+    { "kind": "word", "en": "resident", "pos": "n.", "ipa": "/ˈrɛzɪdənt/", "zh": "居民、住戶" },
+    { "kind": "word", "en": "install", "pos": "v.", "ipa": "/ɪnˈstɔl/", "zh": "安裝、設置" },
+    { "kind": "word", "en": "crucial", "pos": "adj.", "ipa": "/ˈkruʃəl/", "zh": "關鍵的、至關重要的" },
+    { "kind": "word", "en": "facility", "pos": "n.", "ipa": "/fəˈsɪləti/", "zh": "設施、設備；場所" },
+    { "kind": "word", "en": "cultivate", "pos": "v.", "ipa": "/ˈkʌltəˌveɪt/", "zh": "培養；培育；耕作、種植" }
+  ]
+}
